@@ -43,6 +43,13 @@
 #include <windows.h>
 #endif
 
+#if HWY_OS_APPLE
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 101200
+#define HWY_DISABLE_FUTEX
+#endif
+#endif
+
 #if HWY_ARCH_WASM
 #include <emscripten/threading.h>
 #include <math.h>  // INFINITY
